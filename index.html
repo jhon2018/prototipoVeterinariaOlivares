@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Veterinaria Olivares - Clínica Veterinaria</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <!-- llamar a icono -->
+    <link href="img/icono.jpg" rel="icon" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1A237E", // Royal Blue
+              secondary: "#FFB74D", // Coral Orange (Emphasis)
+              accent: "#4DD0E1", // Turquoise / Aqua
+              medical: "#E53935", // Clinical Red
+              "pastel-sky": "#B3E5FC", // Main Background
+              charcoal: "#455A64", // Body Text
+              "background-light": "#FFFFFF",
+              "background-dark": "#111827",
+              "surface-light": "#F3F4F6",
+              "surface-dark": "#1F2937",
+              "text-light": "#455A64",
+              "text-dark": "#F9FAFB",
+            },
+            fontFamily: {
+              display: ["Quicksand", "sans-serif"],
+              body: ["Nunito", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.75rem",
+            },
+          },
+        },
+      };
+    </script>
+
+<style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(77, 208, 225, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(77, 208, 225, 0.8), 0 0 60px rgba(77, 208, 225, 0.4); }
+    }
+    
+    @keyframes slideInLeft {
+      from { transform: translateX(-100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes slideInRight {
+      from { transform: translateX(100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes blob {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+      50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+      75% { border-radius: 60% 40% 60% 40% / 70% 30% 50% 60%; }
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .blob-shape {
+      animation: blob 8s ease-in-out infinite;
+    }
+    
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-slide-left { animation: slideInLeft 0.8s ease-out forwards; }
+    .animate-slide-right { animation: slideInRight 0.8s ease-out forwards; }
+    .animate-fade-up { animation: fadeInUp 0.6s ease-out forwards; }
+    .animate-scale-in { animation: scaleIn 0.5s ease-out forwards; }
+    .animate-bounce-in { animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #1A237E 0%, #4DD0E1 50%, #FFB74D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% auto;
+      animation: gradient-shift 3s linear infinite;
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .dark .glassmorphism {
+      background: rgba(31, 41, 55, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .shimmer-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .shimmer-effect::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+    
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    
+    .parallax-bg {
+      transform: translateZ(-1px) scale(2);
+      will-change: transform;
+    }
+    
+    /* Progress Bar personalizada */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1A237E, #4DD0E1, #FFB74D);
+      z-index: 9999;
+      transition: width 0.3s ease;
+    }
+    
+    /* Tooltip personalizado */
+    .tooltip {
+      position: relative;
+    }
+    
+    .tooltip::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      padding: 8px 12px;
+      background: rgba(26, 35, 126, 0.95);
+      color: white;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    
+    .tooltip:hover::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-5px);
+    }
+    
+    /* Efecto de partículas */
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    
+    .particle {
+      position: absolute;
+      background: rgba(77, 208, 225, 0.3);
+      border-radius: 50%;
+      animation: particle-float 15s linear infinite;
+    }
+    
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Cursor personalizado para interacciones */
+    .interactive-cursor {
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .interactive-cursor::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s;
+      background: radial-gradient(circle, rgba(77, 208, 225, 0.2) 0%, transparent 70%);
+    }
+    
+    .interactive-cursor:hover::after {
+      opacity: 1;
+      animation: ripple 0.6s ease-out;
+    }
+    
+    @keyframes ripple {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
+
+  </head>
+  <body
+    class="font-body bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-200 pb-20 md:pb-24"
+  >
+    <nav
+      class="bg-background-light dark:bg-surface-dark shadow-sm fixed w-full z-50 transition-colors duration-200"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+          <div class="flex-shrink-0 flex items-center gap-2">
+            <img
+              src="img/icono.jpg"
+              alt="Logo Olivares"
+              class="h-10 w-10 object-contain"
+            />
+            <div class="flex flex-col">
+              <span
+                class="font-display font-bold text-2xl text-primary leading-none"
+                >Olivares</span
+              >
+              <span
+                class="text-xs text-charcoal/80 dark:text-gray-400 font-semibold tracking-wider"
+                >CLÍNICA VETERINARIA</span
+              >
+            </div>
+          </div>
+          <div class="hidden md:flex space-x-8 items-center">
+            <a
+              class="text-charcoal dark:text-gray-300 hover:text-primary font-medium transition"
+              href="#"
+              >Nosotros</a
+            >
+            <a
+              class="text-charcoal dark:text-gray-300 hover:text-primary font-medium transition"
+              href="#"
+              >Servicios</a
+            >
+            <a
+              class="text-charcoal dark:text-gray-300 hover:text-primary font-medium transition"
+              href="#"
+              >Clínica Veterinaria</a
+            >
+            <a
+              class="text-charcoal dark:text-gray-300 hover:text-primary font-medium transition"
+              href="#"
+              >Blog</a
+            >
+          </div>
+          <div class="flex items-center space-x-4">
+            <button
+              class="md:hidden p-2 rounded-md text-charcoal dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+            >
+              <span class="material-icons">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div
+      class="relative pt-20 bg-pastel-sky dark:bg-gray-900 overflow-hidden transition-colors duration-200"
+    >
+      <div
+        class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-secondary/20 rounded-full blur-3xl"
+      ></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-32 lg:pt-28 fade-up">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+          <div class="mb-12 lg:mb-0 text-center lg:text-left">
+            <h1 class="font-display text-5xl lg:text-6xl font-extrabold tracking-tight text-primary mb-6 leading-tight">
+
+              Atención Veterinaria <br />
+              <span class="text-secondary">de Calidad</span>
+            </h1>
+            <p
+              class="text-lg text-charcoal dark:text-gray-300 mb-2 font-medium"
+            >
+              Saludable desde la nariz hasta la cola.
+            </p>
+            <p
+              class="text-charcoal dark:text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0"
+            >
+              Cuidado especializado y la más alta tecnología para tu mascota en
+              un solo lugar. Nosotros cuidamos su salud con amor y
+              profesionalismo.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+            >
+              <a
+                class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-primary hover:bg-blue-900 transition-colors"
+                href="https://wa.me/51986987953?text=Hola,%20quisiera%20agendar%20una%20consulta"
+                target="_blank"
+              >
+                <span class="material-icons mr-2">calendar_today</span>
+                Agenda una consulta
+              </a>
+              <a
+                class="inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-base font-semibold rounded-full text-primary dark:text-white hover:bg-primary/5 transition-colors"
+                href="#servicios"
+              >
+                Nuestros Servicios
+              </a>
+            </div>
+          </div>
+          <div class="relative">
+            <div
+              class="relative rounded-3xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition duration-500"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent z-10"
+              ></div>
+              <img
+                alt="Veterinarian holding a happy dog"
+                class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGbg--uum6yOmI6CvzJLZ2k0oggJOgu5WQSGHz3HKiwMTfFlsvZtwv_O3eUax8MaSMxMW6lH2N_NA4FP9-TXTBAwNPnHBI9cAFUQ78yMHIap2F4mRUbITjM6TGTmCR46cQPSfUmCwCxumXe4pFseyZhyb9a0ZSyVL5Z0bG9iAnBTNO-VEWenge_FgmHt_3wcGfrrOqgxKi-xONt_yvN5safzJKIP-kwe9FrhxpOXIBBvenizxT_lKtizZlBQj_VAqU21Bfm1iVCwfh"
+              />
+            </div>
+            <div
+              class="absolute -bottom-6 -left-6 bg-white dark:bg-surface-dark p-4 rounded-xl shadow-lg flex items-center gap-3 z-20 max-w-xs"
+            >
+              <div class="bg-accent/20 p-2 rounded-full">
+                <span class="material-icons text-accent">verified</span>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-charcoal dark:text-gray-200">
+                  Personal Certificado
+                </p>
+                <p class="text-xs text-charcoal/70">
+                  Expertos en cuidado animal
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-0 w-full">
+        <svg
+          class="fill-current text-white dark:text-background-dark"
+          viewBox="0 0 1440 320"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+            fill-opacity="1"
+          ></path>
+        </svg>
+      </div>
+    </div>
+    <section
+      class="py-12 bg-white dark:bg-background-dark relative z-10 -mt-12 lg:-mt-20"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2
+          class="text-center text-2xl font-display font-bold text-primary mb-8"
+        >
+          ¿Qué podemos hacer por tu mascota hoy?
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div>
+            <input class="peer hidden" id="modal-consulta" type="checkbox" />
+            <label
+              class="group bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center flex flex-col items-center justify-between h-32 border border-gray-100 hover:border-accent cursor-pointer"
+              for="modal-consulta"
+            >
+              <span
+                class="material-icons text-3xl text-accent group-hover:scale-110 transition-transform"
+                >medical_services</span
+              >
+              <span
+                class="text-sm font-semibold text-charcoal dark:text-gray-300"
+                >Consulta Médica</span
+              >
+              <span
+                class="material-icons text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                >arrow_forward</span
+              >
+            </label>
+            <div
+              class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4"
+            >
+              <label
+                class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+                for="modal-consulta"
+              ></label>
+              <div
+                class="relative bg-white dark:bg-surface-dark rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-fade-in-up"
+              >
+                <div class="h-48 overflow-hidden relative">
+                  <img
+                    alt="Consulta Médica"
+                    class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbPnLt2c5fHYig4TNqjKITYaao62XjEd3NrJ-6OwYjp_dFAHrPMl4JQGdZPonyTQ9aUXT4WuCBHAdvnRk209j6zO7m2uP4AG4U4aRWfk4tatOfi9daHNOphivGQckPGTYDLyzpphGWCNEpz-VCOYotvLIP2Y2fa9GUEpRGQ23vNS5L5DbPPi-Tui-HLR7euWyO0eELl3-wyeFGTojarpghh7beV0wIthG85AxolYSdL1FgfTotoRT3hELwCDgEpZoyNJlXSmgQt4Nj"
+                  />
+                  <label
+                    class="absolute top-4 right-4 bg-white/90 p-1 rounded-full cursor-pointer hover:bg-white text-gray-600"
+                    for="modal-consulta"
+                  >
+                    <span class="material-icons">close</span>
+                  </label>
+                </div>
+                <div class="p-8">
+                  <h3
+                    class="text-2xl font-bold text-primary dark:text-white mb-4"
+                  >
+                    Consulta Médica
+                  </h3>
+                  <p class="text-charcoal dark:text-gray-300">
+                    Evaluación integral de la salud de tu mascota por nuestros
+                    médicos veterinarios expertos. Realizamos un chequeo físico
+                    completo para prevenir y detectar cualquier condición a
+                    tiempo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <input class="peer hidden" id="modal-bano" type="checkbox" />
+            <label
+              class="group bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center flex flex-col items-center justify-between h-32 border border-gray-100 hover:border-secondary cursor-pointer"
+              for="modal-bano"
+            >
+              <span
+                class="material-icons text-3xl text-secondary group-hover:scale-110 transition-transform"
+                >content_cut</span
+              >
+              <span
+                class="text-sm font-semibold text-charcoal dark:text-gray-300"
+                >Baño y Corte</span
+              >
+              <span
+                class="material-icons text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                >arrow_forward</span
+              >
+            </label>
+            <div
+              class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4"
+            >
+              <label
+                class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+                for="modal-bano"
+              ></label>
+              <div
+                class="relative bg-white dark:bg-surface-dark rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+              >
+                <div class="h-48 overflow-hidden relative">
+                  <img
+                    alt="Baño y Corte"
+                    class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-JUQaF_9f8WHyVikRkDTd1LZ1utro8k3LA7xbqQsaSqy8Nq8fQVh0kNX082Hai1dCumU80nrseK63TyhadH7DsDwRujs_lVBTTvGh17dJ1sAklmi56PoqWHZUqBLfaU2KoT6KBWqaGl_N--K5W0cb1e_ijf4HFk-wCocVEnuwC_kZUApypC5OjA2bd9Q8POAG3buaMlzQJyZNr4626XJ0YYHxENrydKtKaXa4wvc2-ObNbxffTNZ_NuILWr6tuWU6LtBxIgotuNyf"
+                  />
+                  <label
+                    class="absolute top-4 right-4 bg-white/90 p-1 rounded-full cursor-pointer hover:bg-white text-gray-600"
+                    for="modal-bano"
+                  >
+                    <span class="material-icons">close</span>
+                  </label>
+                </div>
+                <div class="p-8">
+                  <h3
+                    class="text-2xl font-bold text-secondary dark:text-white mb-4"
+                  >
+                    Baño y Corte
+                  </h3>
+                  <p class="text-charcoal dark:text-gray-300">
+                    Servicio de estética canina y felina con productos
+                    dermatológicos de alta calidad. Incluye baño, corte de pelo
+                    según la raza, corte de uñas y limpieza de oídos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <input class="peer hidden" id="modal-vacunacion" type="checkbox" />
+            <label
+              class="group bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center flex flex-col items-center justify-between h-32 border border-gray-100 hover:border-primary cursor-pointer"
+              for="modal-vacunacion"
+            >
+              <span
+                class="material-icons text-3xl text-primary group-hover:scale-110 transition-transform"
+                >vaccines</span
+              >
+              <span
+                class="text-sm font-semibold text-charcoal dark:text-gray-300"
+                >Vacunación</span
+              >
+              <span
+                class="material-icons text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                >arrow_forward</span
+              >
+            </label>
+            <div
+              class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4"
+            >
+              <label
+                class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+                for="modal-vacunacion"
+              ></label>
+              <div
+                class="relative bg-white dark:bg-surface-dark rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+              >
+                <div class="h-48 overflow-hidden relative">
+                  <img
+                    alt="Vacunación"
+                    class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkn1PBUEH_YCtbPZBSAO97Sz5vchOACvRyd8EdKcYmvnsZJI1vsGgnRG_n7nuyopr8KnAv07e9AbAC00lx2EM0YP7JRUcdM9LfOswtlfJn4Atvq-SlYmWqbpcdJ_Hvc0FoPYgixEJCdjiIh1vxqB9gyempsX77VjvhCroHDteF71XLIS9Lda8R2DhFshqT1v7GWp-Zy4whQMuBBbDXBB92F4xIKMDvAcSfDEBzrUkefcq_tvXpCWAQI0nY1t4ZSUN2IR8_8O0yeqUP"
+                  />
+                  <label
+                    class="absolute top-4 right-4 bg-white/90 p-1 rounded-full cursor-pointer hover:bg-white text-gray-600"
+                    for="modal-vacunacion"
+                  >
+                    <span class="material-icons">close</span>
+                  </label>
+                </div>
+                <div class="p-8">
+                  <h3
+                    class="text-2xl font-bold text-primary dark:text-white mb-4"
+                  >
+                    Vacunación
+                  </h3>
+                  <p class="text-charcoal dark:text-gray-300">
+                    Programa completo de inmunización para prevenir enfermedades
+                    virales y bacterianas graves. Mantenemos el calendario de
+                    vacunación de tu mascota al día.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <input
+              class="peer hidden"
+              id="modal-desparasitacion"
+              type="checkbox"
+            />
+            <label
+              class="group bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center flex flex-col items-center justify-between h-32 border border-gray-100 hover:border-medical cursor-pointer"
+              for="modal-desparasitacion"
+            >
+              <span
+                class="material-icons text-3xl text-medical group-hover:scale-110 transition-transform"
+                >bug_report</span
+              >
+              <span
+                class="text-sm font-semibold text-charcoal dark:text-gray-300"
+                >Desparasitación</span
+              >
+              <span
+                class="material-icons text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                >arrow_forward</span
+              >
+            </label>
+            <div
+              class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4"
+            >
+              <label
+                class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+                for="modal-desparasitacion"
+              ></label>
+              <div
+                class="relative bg-white dark:bg-surface-dark rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+              >
+                <div class="h-48 overflow-hidden relative">
+                  <img
+                    alt="Desparasitación"
+                    class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBB_TVJSwqjm18VID8EeMs-gEJtb6bGIrSryOjp6_uOapUetugTlLZX6cL18XDNLoVopCe-JwV6xEgXjTHRFRH-c5BeI6M0IKMiynNjUjvJmpmjhJWntx_uS6dJix00OeQAqscQNmvrLk7MV302XnuLoRn6bnRBzpmO4-zb_v0AueP6NCWYnfXvrtq-flZiqyUquJ7yHkvY0qWKiPog16dX9Bw9Z55QW4rTV6nVRqINZQma0ME3qanaYxsG5FVyM1-8h3e3GkSDHGr"
+                  />
+                  <label
+                    class="absolute top-4 right-4 bg-white/90 p-1 rounded-full cursor-pointer hover:bg-white text-gray-600"
+                    for="modal-desparasitacion"
+                  >
+                    <span class="material-icons">close</span>
+                  </label>
+                </div>
+                <div class="p-8">
+                  <h3
+                    class="text-2xl font-bold text-medical dark:text-white mb-4"
+                  >
+                    Desparasitación
+                  </h3>
+                  <p class="text-charcoal dark:text-gray-300">
+                    Control y prevención de parásitos internos y externos
+                    (pulgas, garrapatas, ácaros) para asegurar el bienestar y
+                    confort de tu mascota.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <input
+              class="peer hidden"
+              id="modal-esterilizacion"
+              type="checkbox"
+            />
+            <label
+              class="group bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center flex flex-col items-center justify-between h-32 border border-gray-100 hover:border-accent cursor-pointer"
+              for="modal-esterilizacion"
+            >
+              <span
+                class="material-icons text-3xl text-accent group-hover:scale-110 transition-transform"
+                >healing</span
+              >
+              <span
+                class="text-sm font-semibold text-charcoal dark:text-gray-300"
+                >Esterilización</span
+              >
+              <span
+                class="material-icons text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                >arrow_forward</span
+              >
+            </label>
+            <div
+              class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4"
+            >
+              <label
+                class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+                for="modal-esterilizacion"
+              ></label>
+              <div
+                class="relative bg-white dark:bg-surface-dark rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+              >
+                <div class="h-48 overflow-hidden relative">
+                  <img
+                    alt="Esterilización"
+                    class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGFjuC2teaTPd48dFN6MKyZIsYAVQGAZpTOI8sWn6PcAbRm4uE29qlFkJoks1vpRNGQQWjxiX1KuBzCEtRBAZJfMTPjz7hZP0HXVNI9BxnRZMxWSJeWM4iufmymR1B1x1UfJKxePbnG4x9cpdsOZ54ofjYZYCYQvYMoDXw7bch1C3pWdTzNAcRG_7pUuGbRnd4vQj-GDfPU1Lwzkiaq5_Qa44rsncLIESOb8R-Ie29tEXsuHIQSjKI6ICLfvU8jSDPtgpXt3tJZMEz"
+                  />
+                  <label
+                    class="absolute top-4 right-4 bg-white/90 p-1 rounded-full cursor-pointer hover:bg-white text-gray-600"
+                    for="modal-esterilizacion"
+                  >
+                    <span class="material-icons">close</span>
+                  </label>
+                </div>
+                <div class="p-8">
+                  <h3
+                    class="text-2xl font-bold text-accent dark:text-white mb-4"
+                  >
+                    Esterilización
+                  </h3>
+                  <p class="text-charcoal dark:text-gray-300">
+                    Procedimiento quirúrgico seguro y monitoreado para el
+                    control reproductivo, que además beneficia la salud a largo
+                    plazo de tu mascota evitando enfermedades futuras.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <input class="peer hidden" id="modal-profilaxis" type="checkbox" />
+            <label
+              class="group bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center flex flex-col items-center justify-between h-32 border border-gray-100 hover:border-primary cursor-pointer"
+              for="modal-profilaxis"
+            >
+              <span
+                class="material-icons text-3xl text-primary group-hover:scale-110 transition-transform"
+                >clean_hands</span
+              >
+              <span
+                class="text-sm font-semibold text-charcoal dark:text-gray-300"
+                >Profilaxis</span
+              >
+              <span
+                class="material-icons text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                >arrow_forward</span
+              >
+            </label>
+            <div
+              class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4"
+            >
+              <label
+                class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+                for="modal-profilaxis"
+              ></label>
+              <div
+                class="relative bg-white dark:bg-surface-dark rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+              >
+                <div class="h-48 overflow-hidden relative">
+                  <img
+                    alt="Profilaxis"
+                    class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGuuZ2jQmkEsUsOctlo8EmhwTR3zlQEpdlPEI7946Ah4jml66ZDQ3sHxgixi45MZw1I9laqyb58ryXcr2OVnGN9aOcCgMnmVd5mE-Fw52rOhsSwdih7QmaKu1mAZ-9ZDlOALNuDWzs0Bh5ZYGMj6ZFQfLp8hpqwCYUw4th1cwRVlrBa-UFMnE_TTE0Hg9xCqe1uHx9__40lSwF_XHkgdLi_Q6QlPHuxY-VUz2ezBLueRg7u8nDQCnVgzvHf5agzmCnT1TPj9_Y4UCE"
+                  />
+                  <label
+                    class="absolute top-4 right-4 bg-white/90 p-1 rounded-full cursor-pointer hover:bg-white text-gray-600"
+                    for="modal-profilaxis"
+                  >
+                    <span class="material-icons">close</span>
+                  </label>
+                </div>
+                <div class="p-8">
+                  <h3
+                    class="text-2xl font-bold text-primary dark:text-white mb-4"
+                  >
+                    Profilaxis Dental
+                  </h3>
+                  <p class="text-charcoal dark:text-gray-300">
+                    Limpieza dental profunda con ultrasonido para remover el
+                    sarro y prevenir enfermedades periodontales, mal aliento y
+                    pérdida de piezas dentales.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-white dark:bg-background-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2
+            class="text-3xl font-display font-bold text-primary mb-4 uppercase tracking-wide"
+          >
+            ATENCIÓN INTEGRAL
+          </h2>
+          <h3
+            class="text-2xl text-charcoal dark:text-gray-200 font-semibold mb-6"
+          >
+            CLÍNICA VETERINARIA OLIVARES
+          </h3>
+          <div
+            class="flex flex-wrap justify-center gap-4 text-sm text-charcoal dark:text-gray-400 mb-10"
+          >
+            <div class="flex items-center gap-2">
+              <span class="material-icons text-accent text-sm"
+                >check_circle</span
+              >
+              <span>Staff Especializado</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-icons text-accent text-sm"
+                >check_circle</span
+              >
+              <span>La más Alta Tecnología</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-icons text-accent text-sm"
+                >check_circle</span
+              >
+              <span>Infraestructura Moderna</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-icons text-accent text-sm"
+                >check_circle</span
+              >
+              <span>Atención Integral</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="overflow-hidden rounded-2xl shadow-lg h-64 md:h-80">
+            <img
+              alt="Veterinary staff with dog"
+              class="w-full h-full object-cover transform hover:scale-105 transition duration-500"
+              src="img/img1.jpg"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-lg h-64 md:h-80">
+            <img
+              alt="Clinic Exterior"
+              class="w-full h-full object-cover transform hover:scale-105 transition duration-500"
+              src="img/img2.jpg"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-lg h-64 md:h-80">
+            <img
+              alt="Grooming dog"
+              class="w-full h-full object-cover transform hover:scale-105 transition duration-500"
+              src="img/img3.jpg"
+            />
+          </div>
+          <div class="overflow-hidden rounded-2xl shadow-lg h-64 md:h-80">
+            <img
+              alt="Vet examining dog"
+              class="w-full h-full object-cover transform hover:scale-105 transition duration-500"
+              src="img/img4.jpg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-pastel-sky dark:bg-gray-800/50" id="servicios">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2
+            class="text-3xl font-display font-bold text-primary dark:text-white mb-4"
+          >
+            Tu mascota siempre sana en nuestra clínica
+          </h2>
+          <p class="text-charcoal dark:text-gray-300 max-w-2xl mx-auto">
+            Disponemos de los mejores veterinarios y equipos de vanguardia en un
+            ambiente acogedor y seguro para tu mascota.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            class="bg-white dark:bg-surface-dark p-6 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-between group"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-primary"
+              >
+                <span class="material-icons">local_hospital</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-charcoal dark:text-white text-sm">
+                  Especialidades<br />Veterinarias
+                </h3>
+              </div>
+            </div>
+            <span
+              class="material-icons text-gray-400 group-hover:text-primary transition"
+              >arrow_forward</span
+            >
+          </div>
+          <div
+            class="bg-white dark:bg-surface-dark p-6 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-between group"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="p-3 bg-purple-50 dark:bg-purple-900/30 rounded-lg text-purple-600"
+              >
+                <span class="material-icons">biotech</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-charcoal dark:text-white text-sm">
+                  Laboratorio<br />Veterinario
+                </h3>
+              </div>
+            </div>
+            <span
+              class="material-icons text-gray-400 group-hover:text-primary transition"
+              >arrow_forward</span
+            >
+          </div>
+          <div
+            class="bg-white dark:bg-surface-dark p-6 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-between group"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="p-3 bg-yellow-50 dark:bg-yellow-900/30 rounded-lg text-secondary"
+              >
+                <span class="material-icons">image</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-charcoal dark:text-white text-sm">
+                  Centro de<br />Imágenes
+                </h3>
+              </div>
+            </div>
+            <span
+              class="material-icons text-gray-400 group-hover:text-primary transition"
+              >arrow_forward</span
+            >
+          </div>
+          <div
+            class="bg-white dark:bg-surface-dark p-6 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-between group"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="p-3 bg-red-50 dark:bg-red-900/30 rounded-lg text-medical"
+              >
+                <span class="material-icons">content_cut</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-charcoal dark:text-white text-sm">
+                  Centro de<br />Cirugía
+                </h3>
+              </div>
+            </div>
+            <span
+              class="material-icons text-gray-400 group-hover:text-primary transition"
+              >arrow_forward</span
+            >
+          </div>
+          <div
+            class="bg-white dark:bg-surface-dark p-6 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-between group"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="p-3 bg-teal-50 dark:bg-green-900/30 rounded-lg text-accent"
+              >
+                <span class="material-icons">home_work</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-charcoal dark:text-white text-sm">
+                  Hospitalización<br />Veterinaria
+                </h3>
+              </div>
+            </div>
+            <span
+              class="material-icons text-gray-400 group-hover:text-primary transition"
+              >arrow_forward</span
+            >
+          </div>
+          <div
+            class="bg-white dark:bg-surface-dark p-6 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-between group"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg text-primary"
+              >
+                <span class="material-icons">medication</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-charcoal dark:text-white text-sm">
+                  Farmacia<br />Veterinaria
+                </h3>
+              </div>
+            </div>
+            <span
+              class="material-icons text-gray-400 group-hover:text-primary transition"
+              >arrow_forward</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-white dark:bg-background-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2
+          class="text-3xl font-display font-bold text-center text-primary mb-12"
+        >
+          Lo que nuestros clientes dicen sobre nosotros
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-gray-50 border border-gray-100 dark:bg-surface-dark p-8 rounded-2xl shadow-sm"
+          >
+            <div class="flex items-center gap-4 mb-4">
+              <img
+                alt="User"
+                class="w-12 h-12 rounded-full border-2 border-primary"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX715n6oG8WD_BtXBHNjZ4Gsd1t1i_UJBkaAhpsNQZbdB1yrLDRBMmFYnujViiRJUJfbdGjcCI5JC-BUjJ7tPdkqItrzWeNiC6tVwpplNgN6s92np25Sw5x6tnredBSMQEyEqsbpi5Cpbjplue8SuRAO4iQrugfmMsuGFCt8N9zdCdaIA9cp7V8l1UKWI7nA9VF3KAfyNE0allmmfiXHC2pA2LjrBmbeYgX4OdwI-QqzcSNNSWcAZgKUPfAS1dAdtrvGhQdgL5Uiy_"
+              />
+              <div>
+                <h4 class="font-bold text-primary dark:text-white">
+                  Mariana S.
+                </h4>
+                <p class="text-xs text-charcoal/70">Dueña de Kira</p>
+              </div>
+            </div>
+            <p class="text-sm text-charcoal dark:text-gray-300 italic">
+              "Llevé a mi perra de 14 años a Olivares para su chequeo preventivo
+              y me impresionó la atención. Le realizaron un análisis de sangre y
+              orina completo en su laboratorio y una ecografía. Con detalle me
+              enseñaron los resultados."
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 border border-gray-100 dark:bg-surface-dark p-8 rounded-2xl shadow-sm"
+          >
+            <div class="flex items-center gap-4 mb-4">
+              <img
+                alt="User"
+                class="w-12 h-12 rounded-full border-2 border-primary"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4Eke5k7gmDIBZKv1IZ1-GiyTKctY721uUQnw50Wz9IOYUQHBIXa84U3m9Fdg0P_BQlezgQGt4owcfmW62_Mt9d8WQVQ2stEPbe_J9AMlVlhp_NxvahG9aLtZ3MkNa9Sxpu51hfAdOGPrvB6-AqrY1E6BrIfJhLEWIJq9sxD7OLIbwalpl9UDvFILUcTOUPmllkBo7m6xDUsFGSKoBQF_fQ2M7WZrGuD0Plp4_CrMnRDbECeaHcTuSmnIGxaD2plabgm2h1pC9jbgc"
+              />
+              <div>
+                <h4 class="font-bold text-primary dark:text-white">
+                  Angélica V.
+                </h4>
+                <p class="text-xs text-charcoal/70">Dueña de Gatubela</p>
+              </div>
+            </div>
+            <p class="text-sm text-charcoal dark:text-gray-300 italic">
+              "Llevé a mi gata a Olivares para su esterilización y, aunque al
+              inicio yo estaba nerviosa, cómo la doctora nos atendió me dio
+              tranquilidad. La cirugía salió perfecta y su recuperación fue
+              rápida."
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 border border-gray-100 dark:bg-surface-dark p-8 rounded-2xl shadow-sm"
+          >
+            <div class="flex items-center gap-4 mb-4">
+              <img
+                alt="User"
+                class="w-12 h-12 rounded-full border-2 border-primary"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbrwVS4euasYN6ekAxNqgmfLqIatZpfncBRegwQm_DlIzklagALX7j_9HScZuuYQANkd5TgTOOGMkEyfirHeGRDTPJGNSzuezw4-4j2i9o2RiHLZQn8wFWcOeSlykEPjEPB9spTrNXfxnnMg4rZazin-O3ViZQAHJ8WO2CqBYdIqjoU3mkCv7DY4rS0EZm1LE1RITw5jFY8ifWRvrMPFP72ok869ckm_Ei2Dgw05DeAFj1FClemTWiPwdhi_HgDC72cFDllX9R70y9"
+              />
+              <div>
+                <h4 class="font-bold text-primary dark:text-white">
+                  Vanessa Q.
+                </h4>
+                <p class="text-xs text-charcoal/70">Dueña de Lula</p>
+              </div>
+            </div>
+            <p class="text-sm text-charcoal dark:text-gray-300 italic">
+              "Llevé a Lula por un problema estomacal y el equipo de Olivares
+              desde la admisión fue increíblemente atento. El veterinario la
+              examinó minuciosamente, me brindó recomendaciones para cuidar su
+              salud."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-pastel-sky dark:bg-gray-900">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2
+          class="text-3xl font-display font-bold text-center text-primary mb-10"
+        >
+          ¿Por qué elegirnos como tu veterinaria de confianza?
+        </h2>
+        <div class="space-y-4">
+          <details
+            class="group bg-white dark:bg-surface-dark rounded-xl shadow-sm overflow-hidden border border-white dark:border-gray-700 open:border-accent/50 transition-colors"
+          >
+            <summary
+              class="p-5 flex justify-between items-center cursor-pointer bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition select-none"
+            >
+              <h3 class="font-bold text-charcoal dark:text-gray-200">
+                Equipo veterinario especializado, con experiencia y ética
+                profesional
+              </h3>
+              <span
+                class="material-icons text-gray-400 transform group-open:rotate-180 transition-transform duration-300"
+                >expand_more</span
+              >
+            </summary>
+            <div class="p-6 border-t border-gray-100 dark:border-gray-700">
+              <p class="text-sm text-charcoal dark:text-gray-400">
+                Nuestro equipo está formado por
+                <strong
+                  >veterinarios con amplia experiencia, comprometidos con los
+                  más altos estándares de ética profesional</strong
+                >. <br /><br />
+                Cada miembro se dedica a brindar un cuidado personalizado y
+                compasivo, garantizando que tu mascota reciba la mejor atención
+                posible, <strong>siempre con respeto y responsabilidad</strong>.
+              </p>
+            </div>
+          </details>
+          <details
+            class="group bg-white dark:bg-surface-dark rounded-xl shadow-sm overflow-hidden border border-white dark:border-gray-700 open:border-accent/50 transition-colors"
+          >
+            <summary
+              class="p-5 flex justify-between items-center cursor-pointer bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition select-none"
+            >
+              <h3 class="font-bold text-charcoal dark:text-gray-200">
+                Tecnología avanzada para diagnósticos y tratamientos precisos
+              </h3>
+              <span
+                class="material-icons text-gray-400 transform group-open:rotate-180 transition-transform duration-300"
+                >expand_more</span
+              >
+            </summary>
+            <div class="p-6 border-t border-gray-100 dark:border-gray-700">
+              <p class="text-sm text-charcoal dark:text-gray-400">
+                Contamos con equipos de última generación para realizar
+                diagnósticos rápidos y precisos, desde laboratorios clínicos
+                automatizados hasta diagnóstico por imágenes de alta resolución.
+              </p>
+            </div>
+          </details>
+          <details
+            class="group bg-white dark:bg-surface-dark rounded-xl shadow-sm overflow-hidden border border-white dark:border-gray-700 open:border-accent/50 transition-colors"
+          >
+            <summary
+              class="p-5 flex justify-between items-center cursor-pointer bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition select-none"
+            >
+              <h3 class="font-bold text-charcoal dark:text-gray-200">
+                Infraestructura cómoda y manejo libre de estrés
+              </h3>
+              <span
+                class="material-icons text-gray-400 transform group-open:rotate-180 transition-transform duration-300"
+                >expand_more</span
+              >
+            </summary>
+            <div class="p-6 border-t border-gray-100 dark:border-gray-700">
+              <p class="text-sm text-charcoal dark:text-gray-400">
+                Nuestras instalaciones están diseñadas pensando en el bienestar
+                de tu mascota, con áreas separadas para perros y gatos para
+                reducir la ansiedad y promover una experiencia positiva.
+              </p>
+            </div>
+          </details>
+          <details
+            class="group bg-white dark:bg-surface-dark rounded-xl shadow-sm overflow-hidden border border-white dark:border-gray-700 open:border-accent/50 transition-colors"
+          >
+            <summary
+              class="p-5 flex justify-between items-center cursor-pointer bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition select-none"
+            >
+              <h3 class="font-bold text-charcoal dark:text-gray-200">
+                Servicio veterinario integral en un solo lugar
+              </h3>
+              <span
+                class="material-icons text-gray-400 transform group-open:rotate-180 transition-transform duration-300"
+                >expand_more</span
+              >
+            </summary>
+            <div class="p-6 border-t border-gray-100 dark:border-gray-700">
+              <p class="text-sm text-charcoal dark:text-gray-400">
+                Ofrecemos una gama completa de servicios, desde consultas
+                preventivas y vacunación hasta cirugías complejas y
+                hospitalización, todo bajo un mismo techo para tu conveniencia.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="py-20 bg-white dark:bg-background-dark overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2
+          class="text-3xl font-display font-bold text-center text-primary mb-12"
+        >
+          Olivares Members: ¡La membresía más completa para tu mascota!
+        </h2>
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+          <div class="lg:w-1/2 flex justify-center">
+            <div class="relative w-80 h-80 sm:w-96 sm:h-96">
+              <div
+                class="absolute inset-0 bg-accent rounded-full opacity-20 blur-2xl transform translate-x-4 translate-y-4"
+              ></div>
+              <div
+                class="relative w-full h-full blob-shape overflow-hidden shadow-2xl bg-pastel-sky/30"
+              >
+                <img
+                  alt="Happy owner and dog"
+                  class="w-full h-full object-cover"
+                  src="img/img5.jpg"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-1/2">
+            <p class="text-charcoal dark:text-gray-300 mb-6 leading-relaxed">
+              Siendo <strong>OLIVARES MEMBER</strong>, tu mascota recibe el
+              mejor cuidado con
+              <strong
+                >baños mensuales, consultas ilimitadas y descuentos exclusivos
+                en servicios veterinarios y grooming</strong
+              >.
+            </p>
+            <p class="text-charcoal dark:text-gray-300 mb-6 leading-relaxed">
+              Además, disfruta de
+              <strong>precios especiales en productos</strong> y envíos gratis,
+              mientras tú participas en
+              <strong>sorteos mensuales con premios increíbles</strong>.
+            </p>
+            <p
+              class="text-charcoal dark:text-gray-300 mb-8 leading-relaxed font-medium"
+            >
+              ¡Todo lo que necesitas para consentir a tu mascota y cuidar tu
+              bolsillo!
+            </p>
+            <a
+              class="inline-block bg-primary text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-blue-900 transition transform hover:-translate-y-1"
+              href="#"
+            >
+              Más información
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-16 bg-pastel-sky dark:bg-gray-800" id="contacto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2
+            class="text-3xl font-display font-bold text-primary dark:text-white mb-2"
+          >
+            Nuestras Sedes
+          </h2>
+          <h3 class="text-xl text-charcoal dark:text-gray-300">
+            Encuentra la veterinaria más cercana a ti
+          </h3>
+          <p
+            class="mt-4 text-charcoal dark:text-gray-400 max-w-2xl mx-auto text-sm"
+          >
+            Estamos estratégicamente ubicados para atenderte mejor. Selecciona
+            tu sede más cercana.
+          </p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div
+            class="bg-white dark:bg-surface-dark rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 flex flex-col overflow-hidden"
+          >
+            <div class="h-64 bg-gray-200 relative">
+              <iframe
+                allowfullscreen=""
+                height="100%"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.552808796113!2d-76.965561!3d-12.140444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105b863d0c45555%3A0xc354b50c18227653!2sAv.%20San%20Juan%205%2C%20San%20Juan%20de%20Miraflores%2015806!5e0!3m2!1ses!2spe!4v1714150000000"
+                style="border: 0"
+                width="100%"
+              ></iframe>
+            </div>
+            <div class="p-8 flex flex-col flex-1">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-xl font-bold text-primary dark:text-white">
+                    Sede San Juan
+                  </h4>
+                  <p class="text-sm text-charcoal/70 dark:text-gray-400">
+                    Clínica Principal
+                  </p>
+                </div>
+                <span
+                  class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold"
+                  >24H</span
+                >
+              </div>
+              <div class="space-y-4 mb-8 flex-1">
+                <div class="flex items-start gap-3">
+                  <span class="material-icons text-secondary mt-1 text-sm"
+                    >location_on</span
+                  >
+                  <p class="text-sm text-charcoal dark:text-gray-300">
+                    <strong>Dirección:</strong><br />
+                    Av San Juan 5,<br />
+                    San Juan de Miraflores 15806
+                  </p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-icons text-secondary mt-1 text-sm"
+                    >phone</span
+                  >
+                  <p class="text-sm text-charcoal dark:text-gray-300">
+                    <strong>Central:</strong> (01) 986 987 953
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <a
+                  class="flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-charcoal dark:text-white py-2.5 px-4 rounded-xl transition text-sm font-semibold"
+                  href="https://maps.app.goo.gl/o5LpWEGRNC31KFxr5"
+                  target="_blank"
+                >
+                  <span class="material-icons text-sm">map</span> Maps
+                </a>
+                <a
+                  class="flex items-center justify-center gap-2 bg-primary hover:bg-blue-900 text-white py-2.5 px-4 rounded-xl transition text-sm font-semibold"
+                  href="https://maps.app.goo.gl/gMd5nSsE4XksnD5w7"
+                  target="_blank"
+                >
+                  <span class="material-icons text-sm">directions_car</span>
+                  Waze
+                </a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-surface-dark rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 flex flex-col overflow-hidden"
+          >
+            <div class="h-64 bg-gray-200 relative">
+              <iframe
+                allowfullscreen=""
+                height="100%"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.592534065675!2d-76.9698944883478!3d-12.139699643596765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105b863d0c45555%3A0xc354b50c18227653!2sVeterinaria%20Olivares!5e0!3m2!1ses-419!2spe!4v1714150000000!5m2!1ses-419!2spe"
+                style="border: 0"
+                width="100%"
+              ></iframe>
+            </div>
+            <div class="p-8 flex flex-col flex-1">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-xl font-bold text-primary dark:text-white">
+                    Sede Villa San Luis
+                  </h4>
+                  <p class="text-sm text-charcoal/70 dark:text-gray-400">
+                    Consultorio
+                  </p>
+                </div>
+                <span
+                  class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-bold"
+                  >9AM - 8PM</span
+                >
+              </div>
+              <div class="space-y-4 mb-8 flex-1">
+                <div class="flex items-start gap-3">
+                  <span class="material-icons text-secondary mt-1 text-sm"
+                    >location_on</span
+                  >
+                  <p class="text-sm text-charcoal dark:text-gray-300">
+                    <strong>Dirección:</strong><br />
+                    Villa San Luis MZ F7 lote 23,<br />
+                    P.º De La Solidaridad, Lima 15803
+                  </p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="material-icons text-secondary mt-1 text-sm"
+                    >phone</span
+                  >
+                  <p class="text-sm text-charcoal dark:text-gray-300">
+                    <strong>Central:</strong> (01) 986 987 953
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <a
+                  class="flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-charcoal dark:text-white py-2.5 px-4 rounded-xl transition text-sm font-semibold"
+                  href="https://maps.app.goo.gl/c4s4aYsmAeWCWLR78"
+                  target="_blank"
+                >
+                  <span class="material-icons text-sm">map</span> Maps
+                </a>
+                <a
+                  class="flex items-center justify-center gap-2 bg-primary hover:bg-blue-900 text-white py-2.5 px-4 rounded-xl transition text-sm font-semibold"
+                  href="https://maps.app.goo.gl/XdhRkha3sqW8YKj49"
+                  target="_blank"
+                >
+                  <span class="material-icons text-sm">directions_car</span>
+                  Waze
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="bg-primary text-white pt-16 pb-24 md:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center mb-12">
+          <div class="flex items-center gap-2 mb-2">
+            <img
+              src="img/icono.jpg"
+              alt="Logo Olivares"
+              class="h-10 w-10 object-contain"
+            />
+            <span class="font-display font-bold text-3xl">Olivares</span>
+          </div>
+          <p class="text-blue-200 text-sm tracking-widest uppercase">
+            Clínica Veterinaria
+          </p>
+          <div class="flex items-center gap-1 mt-4 text-sm text-blue-100">
+            <span class="material-icons text-sm text-accent">location_on</span>
+            Villa San Luis MZ F7 lote 23, San Juan de Miraflores
+          </div>
+        </div>
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 border-t border-blue-800 pt-12"
+        >
+          <div>
+            <h4 class="font-bold text-lg mb-4">Contáctanos</h4>
+            <ul class="space-y-3 text-sm text-blue-100">
+              <li class="flex items-center gap-2">
+                <span class="material-icons text-sm text-accent">phone</span>
+                Central Telefónica: 986987953
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-icons text-sm text-accent">chat</span>
+                Whatsapp: 986987953
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-icons text-sm text-accent">email</span>
+                Email: veterinariaolivares.27@gmail.com
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-icons text-sm text-accent">rss_feed</span>
+                Blog
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg mb-4">Legales</h4>
+            <ul class="space-y-3 text-sm text-blue-100">
+              <li class="flex items-center gap-2">
+                <span class="material-icons text-sm text-accent">policy</span>
+                Términos y Condiciones
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-icons text-sm text-accent">book</span>
+                Libro de reclamaciones
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-icons text-sm text-accent"
+                  >verified_user</span
+                >
+                Términos y Condiciones de promociones
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg mb-4">Redes Sociales</h4>
+            <ul class="space-y-3 text-sm text-blue-100">
+              <li
+                class="flex items-center gap-2 cursor-pointer hover:text-white"
+              >
+                <span class="material-icons text-sm text-secondary"
+                  >facebook</span
+                >
+                Facebook
+              </li>
+              <li
+                class="flex items-center gap-2 cursor-pointer hover:text-white"
+              >
+                <span class="material-icons text-sm text-secondary"
+                  >camera_alt</span
+                >
+                Instagram
+              </li>
+              <li
+                class="flex items-center gap-2 cursor-pointer hover:text-white"
+              >
+                <span class="material-icons text-sm text-secondary"
+                  >music_note</span
+                >
+                Tiktok
+              </li>
+              <li
+                class="flex items-center gap-2 cursor-pointer hover:text-white"
+              >
+                <span class="material-icons text-sm text-secondary"
+                  >smart_display</span
+                >
+                Youtube
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-blue-800 pt-8 text-center text-xs text-blue-200 pb-12"
+        >
+          <p class="mb-2">Veterinaria Olivares © Copyright 2026</p>
+          <p class="mb-2">Lima, Perú</p>
+          <p>Desarrollado por Jonathan vera segura</p>
+        </div>
+      </div>
+    </footer>
+    <div
+      class="fixed bottom-0 w-full bg-white dark:bg-surface-dark shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] md:hidden z-50 p-4 flex justify-between items-center gap-4"
+    >
+      <div class="flex-1">
+        <p class="text-xs font-bold text-charcoal dark:text-white">
+          Agenda con uno de nuestros especialistas
+        </p>
+        <p class="text-[10px] text-charcoal/70">Llámanos al 986987953</p>
+      </div>
+      <div class="flex gap-2">
+        <a
+          class="flex items-center justify-center p-2 border border-secondary rounded-full text-secondary hover:bg-orange-50"
+          href="https://wa.me/51986987953?text=Hola,%20quisiera%20agendar%20una%20cita%20de%20ba%C3%B1o"
+          target="_blank"
+        >
+          <span class="material-icons text-lg">calendar_today</span>
+        </a>
+        <a
+          class="flex items-center justify-center px-4 py-2 bg-primary text-white rounded-full text-xs font-bold shadow-md hover:bg-blue-900"
+          href="https://wa.me/51986987953?text=Hola,%20quisiera%20agendar%20una%20consulta"
+          target="_blank"
+        >
+          Agendar Consulta
+        </a>
+      </div>
+    </div>
+    <div
+      class="fixed bottom-0 w-full bg-white dark:bg-surface-dark shadow-[0_-4px_15px_-3px_rgba(0,0,0,0.1)] hidden md:flex justify-between items-center z-40 px-8 py-3 border-t border-gray-100 dark:border-gray-800"
+    >
+      <div class="flex items-center gap-4">
+        <div>
+          <p class="text-sm font-bold text-charcoal dark:text-white">
+            Agenda con uno de nuestros especialistas
+          </p>
+          <p class="text-xs text-charcoal/70">Llámanos al 986987953</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <a
+          class="flex items-center gap-2 px-6 py-2 border border-secondary text-secondary rounded-full font-bold hover:bg-orange-50 dark:hover:bg-gray-800 transition"
+          href="https://wa.me/51986987953?text=Hola,%20quisiera%20agendar%20una%20cita%20de%20ba%C3%B1o"
+          target="_blank"
+        >
+          <span class="material-icons text-sm">calendar_today</span> Agendar
+          Baño
+        </a>
+        <a
+          class="flex items-center gap-2 px-6 py-2 bg-primary text-white rounded-full font-bold shadow-lg hover:bg-blue-900 transition"
+          href="https://wa.me/51986987953?text=Hola,%20quisiera%20agendar%20una%20consulta"
+          target="_blank"
+        >
+          <span class="material-icons text-sm">schedule</span> Agendar Consulta
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
